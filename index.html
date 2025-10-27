@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copy Suspicious PowerShell Command</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #status {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <button onclick="copyScript()">Copy Suspicious PowerShell Command</button>
+        <p id="status"></p>
+    </div>
+
+    <script>
+        function copyScript() {
+            const scriptText = `powershell -EncodedCommand UwByAGkAbgB0ACAAIgBUAGUAcwB0AGkAbgBnACAAQwBsAGkAYwBrAGYAaQB4ADoAIABTAGkAbQB1AGwAYQB0AGkAbgBnACAAbgBlAHQAdwBvAHIAawAgAHIAZQBxAHUAZQBzAHQAIAAuAC4ALgAiADsAIABJAG4AdgBvAGsAZQAtAFcAZQBiAFIAZQBxAHUAZQBzAHQAIAAtAFUAcgBpACAAJwBoAHQAdABwAHMAOgAvAC8AZQB4AGEAbQBwAGwAZQAuAGMAbwBtACcAIAAtAE8AdQB0AEYAaQBsAGUAIAAgAHQAZQBzAHQALgB0AHgAdAA=`;
+
+            navigator.clipboard.writeText(scriptText)
+                .then(() => {
+                    document.getElementById('status').textContent = 'Command copied to clipboard! Paste in Run dialog (Win+R) or PowerShell with Ctrl+V.';
+                    setTimeout(() => {
+                        document.getElementById('status').textContent = '';
+                    }, 5000);
+                })
+                .catch(err => {
+                    document.getElementById('status').textContent = 'Failed to copy command! Check Clickfix or browser settings.';
+                    console.error('Error copying to clipboard:', err);
+                });
+        }
+    </script>
+</body>
+</html>
